@@ -1,4 +1,3 @@
-// Game state
 let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = 'X';
 let gameActive = true;
@@ -8,7 +7,6 @@ const scores = {
   draw: 0,
 };
 
-// Winning combinations
 const winningConditions = [
   [0, 1, 2],
   [3, 4, 5],
@@ -20,7 +18,6 @@ const winningConditions = [
   [2, 4, 6],
 ];
 
-// DOM elements
 const cells = document.querySelectorAll('.cell');
 const statusDisplay = document.getElementById('status');
 const resetButton = document.getElementById('resetButton');
@@ -28,40 +25,33 @@ const scoreXDisplay = document.getElementById('scoreX');
 const scoreODisplay = document.getElementById('scoreO');
 const scoreDrawDisplay = document.getElementById('scoreDraw');
 
-// Initialize game
-function init() {
+const init = () => {
   cells.forEach((cell) => {
     cell.addEventListener('click', handleCellClick);
   });
   resetButton.addEventListener('click', resetGame);
   updateScoreDisplay();
-}
+};
 
-// Handle cell click
-function handleCellClick(event) {
+const handleCellClick = (event) => {
   const clickedCell = event.target;
   const clickedCellIndex = parseInt(clickedCell.getAttribute('data-index'), 10);
 
-  // Check if cell is already played or game is not active
   if (board[clickedCellIndex] !== '' || !gameActive) {
     return;
   }
 
-  // Update game state
   board[clickedCellIndex] = currentPlayer;
   clickedCell.textContent = currentPlayer;
   clickedCell.classList.add(currentPlayer.toLowerCase());
 
-  // Check for win or draw
   checkResult();
-}
+};
 
-// Check game result
-function checkResult() {
+const checkResult = () => {
   let roundWon = false;
   let winningCombination = null;
 
-  // Check all winning conditions
   for (let i = 0; i < winningConditions.length; i++) {
     const [a, b, c] = winningConditions[i];
     if (board[a] === '' || board[b] === '' || board[c] === '') {
@@ -79,47 +69,39 @@ function checkResult() {
     return;
   }
 
-  // Check for draw
   if (!board.includes('')) {
     handleDraw();
     return;
   }
 
-  // Continue game - switch player
   switchPlayer();
-}
+};
 
-// Handle win
-function handleWin(winningCombination) {
+const handleWin = (winningCombination) => {
   gameActive = false;
   statusDisplay.textContent = `Player ${currentPlayer} wins!`;
 
-  // Highlight winning cells
   winningCombination.forEach((index) => {
     cells[index].classList.add('winner');
   });
 
-  // Update score
   scores[currentPlayer]++;
   updateScoreDisplay();
-}
+};
 
-// Handle draw
-function handleDraw() {
+const handleDraw = () => {
   gameActive = false;
   statusDisplay.textContent = "It's a draw!";
   scores.draw++;
   updateScoreDisplay();
-}
+};
 
-// Switch player
-function switchPlayer() {
+const switchPlayer = () => {
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
   statusDisplay.textContent = `Player ${currentPlayer}'s turn`;
-}
+};
 
-// Reset game
-function resetGame() {
+const resetGame = () => {
   board = ['', '', '', '', '', '', '', '', ''];
   currentPlayer = 'X';
   gameActive = true;
@@ -129,14 +111,12 @@ function resetGame() {
     cell.textContent = '';
     cell.classList.remove('x', 'o', 'winner');
   });
-}
+};
 
-// Update score display
-function updateScoreDisplay() {
+const updateScoreDisplay = () => {
   scoreXDisplay.textContent = scores.X;
   scoreODisplay.textContent = scores.O;
   scoreDrawDisplay.textContent = scores.draw;
-}
+};
 
-// Start the game
 init();
